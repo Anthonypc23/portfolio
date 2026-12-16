@@ -13,7 +13,7 @@ const { tema, projetos } = Astro.props;
 const { pessoa: p, hobbies, experiencia, categorias, competencias, numeros, certificacoes, contato, academicos } = perfil;
 const L = tema.labels, V = tema.layout;
 const linkProjeto = (slug: string) => `/${tema.id}/projetos/${slug}/`;
-const ok = (s: string) => /produção|Concluído|Validado|Decidido/.test(s);
+const ok = (s: string) => /produção|Concluído|Validado|Decidido|publicada/.test(s);
 const filtroRole = V.filtro === "tabs" || V.filtro === "segmented" ? "tablist" : "toolbar";
 const hp = [100, 100, 80, 100, 42, 70];
 ---
