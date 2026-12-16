@@ -1,0 +1,51 @@
+/* Trilha: seletor de design system.
+   Posição e comportamento são iguais em todos os temas (dock inferior; botão no mobile).
+   O VISUAL acompanha o design system ativo: cada tema define os tokens --tr-* e,
+   se quiser, sobrescreve partes no próprio theme.css (bloco "Trilha"). */
+.trilha {
+  --tr-bg: var(--surface); --tr-fg: var(--fg); --tr-muted: var(--muted); --tr-border: var(--border); --tr-line: var(--border);
+  --tr-accent: var(--primary); --tr-on-accent: var(--on-primary); --tr-radius: var(--radius); --tr-shadow: 0 8px 24px rgb(0 0 0 / .18);
+  --tr-font: var(--font-body); --tr-size: 13px; --tr-dot: 28px; --tr-dot-radius: 50%; --tr-dot-bg: var(--bg); --tr-gap: .9rem;
+  position: fixed; z-index: 900; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  font: 500 var(--tr-size)/1.3 var(--tr-font); color: var(--tr-fg);
+  background: var(--tr-bg); border: 1px solid var(--tr-border); border-radius: var(--tr-radius); box-shadow: var(--tr-shadow);
+  padding: .5rem .75rem; max-width: calc(100vw - 1.5rem);
+  transition: background var(--dur) var(--ease), border-radius var(--dur) var(--ease);
+}
+.trilha__toggle { display: none; }
+.trilha__painel { display: flex; align-items: center; gap: var(--tr-gap); }
+.trilha__rotulo { margin: 0; color: var(--tr-muted); white-space: nowrap; }
+.trilha__paradas { display: flex; align-items: center; position: relative; }
+.trilha__paradas::before { content: ""; position: absolute; left: calc(var(--tr-dot) / 2); right: calc(var(--tr-dot) / 2); top: calc(var(--tr-dot) / 2 - 1px); height: 2px; background: var(--tr-line); }
+.parada { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0 .55rem; background: none; border: 0; color: var(--tr-muted); font: inherit; cursor: pointer; }
+.parada__ponto { width: var(--tr-dot); height: var(--tr-dot); display: grid; place-items: center; border-radius: var(--tr-dot-radius); background: var(--tr-dot-bg); border: 2px solid var(--tr-line); font-size: 11px; font-weight: 700; color: var(--tr-muted); transition: transform var(--dur) var(--ease), background var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.parada__nome { font-size: 11px; white-space: nowrap; }
+.parada:hover .parada__ponto { border-color: var(--tr-accent); color: var(--tr-fg); }
+.parada[aria-current="page"] { color: var(--tr-fg); }
+.parada[aria-current="page"] .parada__ponto { background: var(--tr-accent); border-color: var(--tr-accent); color: var(--tr-on-accent); }
+.trilha__extras { display: flex; align-items: center; gap: .6rem; padding-left: .8rem; border-left: 1px solid var(--tr-line); }
+.trilha__sobre { color: var(--tr-accent); text-decoration: none; white-space: nowrap; }
+.trilha__sobre:hover { text-decoration: underline; }
+.trilha__modo { font: inherit; color: var(--tr-fg); background: transparent; border: 1px solid var(--tr-border); border-radius: var(--tr-radius); padding: .25rem .6rem; cursor: pointer; white-space: nowrap; }
+.trilha :focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+/* Mobile: vira um botão que abre a trilha (não cobre a leitura) */
+@media (max-width: 860px) {
+  .trilha { left: auto; right: .75rem; transform: none; padding: .35rem; }
+  .trilha__toggle { display: flex; align-items: center; gap: .45rem; font: inherit; color: var(--tr-fg); background: none; border: 0; padding: .45rem .8rem; cursor: pointer; }
+  .trilha__toggle-ic, .trilha__atual { color: var(--tr-accent); }
+  .trilha__atual { font-weight: 700; }
+  .trilha__painel { display: none; }
+  .trilha.is-aberta { left: .75rem; padding: .75rem; }
+  .trilha.is-aberta .trilha__painel { display: grid; gap: .75rem; margin-top: .5rem; }
+  .trilha.is-aberta .trilha__paradas { overflow-x: auto; padding: .25rem 0 .4rem; }
+  .trilha.is-aberta .trilha__extras { border-left: 0; padding-left: 0; justify-content: space-between; }
+}
+
+/* Mobile: com 4 paradas, a trilha aberta vira uma grade de 4 colunas (sem rolagem lateral) */
+@media (max-width: 860px) {
+  .trilha.is-aberta .trilha__paradas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+  .trilha.is-aberta .parada { min-width: 0; padding-inline: .15rem; }
+  .trilha.is-aberta .parada__nome { white-space: normal; text-align: center; overflow-wrap: anywhere; }
+}
+.parada { text-decoration: none; }

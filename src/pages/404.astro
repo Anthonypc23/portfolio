@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import { temaPorId, TEMA_PADRAO } from "../data/temas";
+const tema = temaPorId(TEMA_PADRAO)!;
+---
+<Base tema={tema} titulo="Página não encontrada · Anthony Richard" descricao="Esta página não existe." caminho="" canonico="/404/">
+  <Nav tema={tema} base="/" />
+  <main id="conteudo" tabindex="-1" class="pagina">
+    <header class="hero hero--projeto" id="inicio">
+      <p class="hero__eyebrow mono">404</p>
+      <h1 class="hero__nome">Página não encontrada</h1>
+      <p class="hero__titulo">O endereço pode ter mudado. O portfólio completo está na página inicial.</p>
+      <p><a class="btn btn--primary" href="/">Ir para o início</a></p>
+    </header>
+  </main>
+</Base>

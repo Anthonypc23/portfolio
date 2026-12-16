@@ -1,0 +1,10 @@
+---
+import type { Tema } from "../data/temas";
+interface Props { tema: Tema; base?: string }
+const { tema, base = "" } = Astro.props;
+const ids = ["sobre", "experiencia", "projetos", "competencias", "certificacoes", "contato"] as const;
+---
+<nav class="nav" aria-label="Seções">
+  <a class="nav__marca" href={`${base}#inicio`} aria-label="Início">AR</a>
+  <ul>{ids.map((id) => <li><a href={`${base}#${id}`}>{tema.labels[id]}</a></li>)}</ul>
+</nav>

@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import Home from "../../components/Home.astro";
+import { temas, type Tema } from "../../data/temas";
+import { projetosOrdenados, tituloHome, descricaoHome } from "../../lib/dados";
+
+export function getStaticPaths() {
+  return temas.map((tema) => ({ params: { tema: tema.id }, props: { tema } }));
+}
+const { tema } = Astro.props as { tema: Tema };
+const projetos = await projetosOrdenados();
+---
+<Base tema={tema} titulo={`${tituloHome} · ${tema.nome}`} descricao={descricaoHome} caminho="" canonico="/">
+  <Home tema={tema} projetos={projetos} />
+</Base>

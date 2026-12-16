@@ -1,0 +1,189 @@
+---
+// Página inicial. A marcação é a mesma em todos os temas; muda o rótulo e a variante de layout.
+import type { CollectionEntry } from "astro:content";
+import { perfil, badgeId } from "../data/perfil";
+import type { Tema } from "../data/temas";
+import Nav from "./Nav.astro";
+import Foto from "./Foto.astro";
+import Secao from "./Secao.astro";
+import Tags from "./Tags.astro";
+
+interface Props { tema: Tema; projetos: CollectionEntry<"projetos">[] }
+const { tema, projetos } = Astro.props;
+const { pessoa: p, hobbies, experiencia, categorias, competencias, numeros, certificacoes, contato } = perfil;
+const L = tema.labels, V = tema.layout;
+const linkProjeto = (slug: string) => `/${tema.id}/projetos/${slug}/`;
+const ok = (s: string) => /produção|Concluído|Validado|Decidido/.test(s);
+const filtroRole = V.filtro === "tabs" || V.filtro === "segmented" ? "tablist" : "toolbar";
+const hp = [100, 100, 80, 100, 42, 70];
+---
+<Nav tema={tema} />
+<main id="conteudo" tabindex="-1" class="pagina pagina--home">
+
+  {V.hero === "title" ? (
+    <header class="hero hero--title" id="inicio">
+      <p class="hero__eyebrow">Player 1</p>
+      <h1 class="hero__nome">{p.nomeCurto}</h1>
+      <p class="hero__titulo">{p.titulo}</p>
+      <Foto />
+      <a class="btn btn--primary hero__start" href="#sobre"><span class="blink" aria-hidden="true">▶</span> {L.cta}</a>
+      <p class="hero__frase">{p.frase}</p>
+    </header>
+  ) : (
+    <header class={`hero hero--${V.hero}`} id="inicio">
+      <div class="hero__texto">
+        {V.hero === "console"
+          ? <p class="hero__eyebrow"><span class="dot dot--ok" aria-hidden="true"></span> Disponível para novas oportunidades</p>
+          : <p class="hero__eyebrow">{p.local}</p>}
+        <h1 class="hero__nome">{p.nome}</h1>
+        <p class="hero__titulo">{p.titulo}</p>
+        <p class="hero__frase">{p.frase}</p>
+        <div class="hero__acoes"><a class="btn btn--primary" href="#projetos">{L.cta}</a><a class="btn" href="#contato">{L.contatoCta}</a></div>
+        {V.hero === "console" && (
+          <pre class="hero__cmd" aria-label="Resumo em formato de terminal"><code><span class="muted">$</span> whoami --role
+ai-engineer · cloud · devops
+<span class="muted">$</span> kubectl get certs
+gcp-professional-cloud-architect   Ready
+aws-solutions-architect-associate  Ready</code></pre>
+        )}
+      </div>
+      <Foto />
+    </header>
+  )}
+
+  <Secao id="sobre" titulo={L.sobre}>
+    <div class="sobre">
+      {tema.id === "8bit" && <dl class="ficha">{p.atributos.map((a) => <div><dt>{a.k}</dt><dd>{a.v}</dd></div>)}</dl>}
+      <div class="sobre__texto">{p.sobre.map((t) => <p>{t}</p>)}</div>
+    </div>
+  </Secao>
+
+  <Secao id="hobbies" titulo={L.hobbies}>
+    <ul class="grid grid--3 hobbies">
+      {hobbies.map((h) => <li class="card card--hobby"><span class="card__icone" aria-hidden="true">{h.icone}</span><h3>{h.titulo}</h3><p>{h.texto}</p></li>)}
+    </ul>
+  </Secao>
+
+  <Secao id="experiencia" titulo={L.experiencia}>
+    <ol class={`exps exps--${V.experiencia}`}>
+      {experiencia.map((e, i) => {
+        const fase = experiencia.length - i;
+        const atual = "atual" in e && e.atual;
+        return (
+          <li class:list={["exp", { "exp--atual": atual }]} data-fase={V.experiencia === "map" ? fase : undefined}>
+            <div class="exp__marcador" aria-hidden="true">{V.experiencia === "progress" ? (atual ? "◐" : "✓") : V.experiencia === "map" ? `W${fase}` : ""}</div>
+            <div class="exp__corpo">
+              <h3>{e.cargo} <span class="exp__org">· {e.org}</span></h3>
+              <p class="exp__periodo">{e.periodo}</p>
+              <p>{e.texto}</p>
+              {"frentes" in e && <ul class="frentes">{e.frentes.map((f) => <li><strong>{f.cliente}</strong> <span class="muted">{f.periodo}</span><br />{f.frente}</li>)}</ul>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </Secao>
+
+  <Secao id="projetos" titulo={L.projetos}>
+    <div class={`filtro filtro--${V.filtro}`} role={filtroRole} aria-label="Filtrar projetos por área">
+      {categorias.map((k, i) => filtroRole === "tablist"
+        ? <button type="button" class="filtro__btn" data-cat={k.id} role="tab" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{k.nome}</button>
+        : <button type="button" class="filtro__btn" data-cat={k.id} aria-pressed={i === 0 ? "true" : "false"}>{k.nome}</button>)}
+    </div>
+    <ul class={`${V.projetos === "deployments" ? "deploys" : "grid grid--3"} projetos projetos--${V.projetos}`}>
+      {projetos.map(({ id, data: d }) => {
+        const cats = d.cats.join(" ");
+        const titulo = <a href={linkProjeto(id)}>{d.titulo}</a>;
+        if (V.projetos === "deployments") return (
+          <li class="deploy" data-cats={cats}>
+            <span class={`dot ${ok(d.status) ? "dot--ok" : "dot--build"}`} aria-hidden="true"></span>
+            <div class="deploy__main"><h3>{titulo}</h3><p class="mono muted">{id} · {d.cliente}</p></div>
+            <div class="deploy__status"><span class="badge">{d.status}</span><span class="mono muted">{d.periodo}</span></div>
+            <p class="deploy__resultado mono">{d.resultado}</p>
+            <div class="deploy__stack mono">{d.stack.slice(0, 4).join(" · ")}</div>
+          </li>
+        );
+        if (V.projetos === "missions") return (
+          <li class="card card--missao" data-cats={cats}>
+            <p class="missao__fase">Fase · {d.cliente}</p>
+            <h3>{titulo}</h3>
+            <p class="missao__dif"><span aria-hidden="true">Dificuldade {"★".repeat(d.dificuldade)}{"☆".repeat(5 - d.dificuldade)}</span><span class="sr-only">Dificuldade {d.dificuldade} de 5</span></p>
+            <p>{d.resumo}</p>
+            <p class="missao__recompensa"><span>Recompensa</span> {d.resultado}</p>
+            <Tags itens={d.stack.slice(0, 6)} />
+            <a class="btn btn--primary" href={linkProjeto(id)} aria-label={`${L.verProjeto}: ${d.titulo}`}>{L.verProjeto}</a>
+          </li>
+        );
+        return (
+          <li class:list={["card card--projeto", { tile: V.projetos === "tiles" }]} data-cats={cats}>
+            <p class="card__meta">{d.cliente} · {d.periodo}</p>
+            <h3>{titulo}</h3>
+            <p class="card__sub">{d.sub}</p>
+            <p>{d.resumo}</p>
+            <p class="card__resultado">{d.resultado}</p>
+            <Tags itens={d.stack.slice(0, 6)} />
+            <a class="btn btn--text" href={linkProjeto(id)} aria-label={`${L.verProjeto}: ${d.titulo}`}>{L.verProjeto} →</a>
+          </li>
+        );
+      })}
+    </ul>
+  </Secao>
+
+  <Secao id="competencias" titulo={L.competencias}>
+    {V.competencias === "table" ? (
+      <div class="tabela-wrap">
+        <label class="busca"><span>Filtrar</span><input type="search" data-filtro-tabela placeholder="Ex.: EKS, LiteLLM" /></label>
+        <table class="tabela">
+          <caption class="sr-only">Competências técnicas por área</caption>
+          <thead><tr><th scope="col">Área</th><th scope="col">Tecnologia</th></tr></thead>
+          <tbody>{competencias.flatMap((g) => g.itens.map((i) => <tr><td>{g.area}</td><td>{i}</td></tr>))}</tbody>
+        </table>
+      </div>
+    ) : V.competencias === "inventory" ? (
+      <div class="inventario">{competencias.map((g) => <div class="inv"><h3>{g.area}</h3><ul>{g.itens.map((i) => <li class="slot">{i}</li>)}</ul></div>)}</div>
+    ) : (
+      <div class="grid grid--3 comps">{competencias.map((g) => <div class="comp"><h3>{g.area}</h3><Tags itens={g.itens} rotulo={g.area} /></div>)}</div>
+    )}
+  </Secao>
+
+  <Secao id="numeros" titulo={L.numeros}>
+    <ul class={`numeros numeros--${V.numeros}`}>
+      {numeros.map((n, i) => (
+        <li class="numero">
+          {V.numeros === "hp" && <span class="numero__barra" style={`--pct:${hp[i] ?? 60}%`} aria-hidden="true"></span>}
+          <span class="numero__valor">{n.valor}</span><span class="numero__rotulo">{n.rotulo}</span>
+          <a class="numero__projeto" href={linkProjeto(n.slug)}>{n.projeto}</a>
+        </li>
+      ))}
+    </ul>
+  </Secao>
+
+  <Secao id="certificacoes" titulo={L.certificacoes}>
+    <ul class="grid grid--4 certs">
+      {certificacoes.map((k) => (
+        <li class="card card--cert">
+          <img class="cert__badge" src={`/assets/badges/${badgeId(k.url)}.png`} alt={`Badge ${k.nome} (${k.emissor})`} width="160" height="160" loading="lazy" decoding="async" />
+          <h3>{k.nome}</h3><p>{k.emissor} · {k.ano}</p><p class="muted">Válida até {k.validade}</p>
+          <a class="btn btn--text" href={k.url} target="_blank" rel="noopener">Verificar no Credly<span class="sr-only"> (abre em nova aba)</span></a>
+        </li>
+      ))}
+    </ul>
+  </Secao>
+
+  <Secao id="contato" titulo={L.contato}>
+    {tema.id === "8bit"
+      ? <p class="continue">Continue? <span class="blink" aria-hidden="true">10</span></p>
+      : <p>Busco oportunidades como Engenheiro de IA, DevOps ou Cloud, remoto ou em São Paulo.</p>}
+    <ul class="contatos">
+      {contato.map((k) => {
+        const externo = k.url.startsWith("http");
+        return (
+          <li><a class:list={["btn", { "btn--primary": k.rede === "E-mail" }]} href={k.url} target={externo ? "_blank" : undefined} rel={externo ? "noopener me" : undefined}>
+            {k.rede}<span class="contato__texto">{k.texto}</span>{externo && <span class="sr-only"> (abre em nova aba)</span>}
+          </a></li>
+        );
+      })}
+    </ul>
+    <p class="rodape muted">© 2026 {p.nome} · Mesmo conteúdo, 4 design systems. Feito com Astro e publicado no Cloudflare Pages.</p>
+  </Secao>
+</main>

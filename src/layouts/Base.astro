@@ -1,0 +1,93 @@
+---
+// ?url: o CSS-base entra ANTES do CSS do tema (o tema sobrescreve os tokens da base)
+import siteCss from "../styles/site.css?url";
+import Trilha from "../components/Trilha.astro";
+import { perfil } from "../data/perfil";
+import type { Tema } from "../data/temas";
+
+interface Props {
+  tema: Tema;
+  titulo: string;
+  descricao: string;
+  /** caminho dentro do tema, ex.: "" ou "projetos/gol-voz/" (usado pelo seletor) */
+  caminho: string;
+  /** URL canônica (o mesmo conteúdo existe nos 4 temas) */
+  canonico: string;
+  /** página raiz "/": redireciona para o tema salvo pelo visitante */
+  raiz?: boolean;
+  jsonld?: object;
+}
+const { tema, titulo, descricao, caminho, canonico, raiz = false, jsonld } = Astro.props;
+const urlCanonica = new URL(canonico, Astro.site).href;
+const og = new URL("/assets/og.jpg", Astro.site).href;
+---
+<!doctype html>
+<html lang="pt-BR" data-tema={tema.id} data-dark={tema.dark ? "1" : "0"} data-modo={tema.dark ? "dark" : "light"}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descricao} />
+  <link rel="canonical" href={urlCanonica} />
+  <meta name="color-scheme" content={tema.dark ? "light dark" : "light"} />
+  <meta name="theme-color" content={tema.cor} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content={`${perfil.pessoa.nomeCurto} · Portfólio`} />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descricao} />
+  <meta property="og:url" content={urlCanonica} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href={siteCss} />
+  <link rel="stylesheet" href={`/themes/${tema.id}/theme.css`} />
+  <script is:inline define:vars={{ raiz }}>
+    // Antes do primeiro paint: aplica o modo claro/escuro salvo e lembra o tema escolhido.
+    (function () {
+      var d = document.documentElement, tema = d.dataset.tema, salvo = null, modo = null;
+      try { salvo = localStorage.getItem("portfolio.tema"); modo = localStorage.getItem("portfolio.modo"); } catch (e) {}
+      var ok = ["8bit", "material", "geist", "carbon"];
+      if (raiz && salvo && salvo !== tema && ok.indexOf(salvo) > -1) { location.replace("/" + salvo + "/" + location.hash); return; }
+      if (d.dataset.dark === "1") d.dataset.modo = modo || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      try { localStorage.setItem("portfolio.tema", tema); } catch (e) {}
+    })();
+  </script>
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <slot />
+  <Trilha tema={tema} caminho={caminho} />
+  <div id="anuncio" class="sr-only" role="status" aria-live="polite"></div>
+  <script is:inline>
+    // Depois da troca de design system: volta para a mesma seção que a pessoa estava lendo.
+    (function () {
+      try {
+        var a = JSON.parse(sessionStorage.getItem("portfolio.ancora") || "null");
+        sessionStorage.removeItem("portfolio.ancora");
+        if (!a || a.path !== location.pathname) return;
+        var el = document.getElementById(a.id);
+        if (el) {
+          history.scrollRestoration = "manual";
+          // Fontes e imagens mudam a altura da página enquanto carregam: reposiciona a cada mudança
+          // por até 3 s, e para assim que a pessoa interagir (roda, toque ou teclado).
+          var ir = function () { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - a.offset, behavior: "instant" }); };
+          var ro = new ResizeObserver(ir);
+          var parar = function () { ro.disconnect(); ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { removeEventListener(ev, parar); }); };
+          ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { addEventListener(ev, parar, { passive: true }); });
+          ir();
+          ro.observe(document.body);
+          setTimeout(parar, 3000);
+        }
+        if (a.anuncio) setTimeout(function () { document.getElementById("anuncio").textContent = a.anuncio; }, 400);
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    import "../scripts/interacoes";
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* Tema E: IBM Carbon. Temas Gray 10 (claro) e Gray 100 (escuro), IBM Plex, 2x Grid de 16 colunas,
+   cantos retos, tokens de layer, motion productive. Referência: carbondesignsystem.com */
+/* Fontes hospedadas no próprio site (sem Google Fonts) */
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/ibm-plex-sans-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+[data-tema="carbon"] {
+  /* g10 */
+  --cds-background: #f4f4f4; --cds-layer-01: #ffffff; --cds-layer-02: #f4f4f4; --cds-layer-hover: #e8e8e8;
+  --cds-text-primary: #161616; --cds-text-secondary: #525252; --cds-border-subtle: #e0e0e0; --cds-border-strong: #8d8d8d;
+  --cds-interactive: #0f62fe; --cds-button-primary: #0f62fe; --cds-link: #0f62fe; --cds-focus: #0f62fe;
+  --cds-tag-blue-bg: #d0e2ff; --cds-tag-blue-fg: #0043ce; --cds-support-success: #24a148; --cds-highlight: #d0e2ff;
+  --bg: var(--cds-background); --fg: var(--cds-text-primary); --muted: var(--cds-text-secondary); --surface: var(--cds-layer-01); --surface-2: var(--cds-layer-02);
+  --border: var(--cds-border-subtle); --primary: var(--cds-interactive); --on-primary: #fff;
+  --radius: 0; --radius-sm: 0; --gap: 1px; --maxw: 1312px;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --font-head: var(--font-body); --font-mono: "IBM Plex Mono", monospace;
+  --ease: cubic-bezier(.2, 0, .38, .9); --dur: 110ms; --focus: 2px solid var(--cds-focus);
+}
+[data-tema="carbon"][data-modo="dark"] {
+  /* g100 */
+  --cds-background: #161616; --cds-layer-01: #262626; --cds-layer-02: #393939; --cds-layer-hover: #333333;
+  --cds-text-primary: #f4f4f4; --cds-text-secondary: #c6c6c6; --cds-border-subtle: #393939; --cds-border-strong: #6f6f6f;
+  --cds-interactive: #4589ff; --cds-button-primary: #0f62fe; --cds-link: #78a9ff; --cds-focus: #ffffff;
+  --cds-tag-blue-bg: #0043ce; --cds-tag-blue-fg: #d0e2ff; --cds-highlight: #002d9c;
+}
+[data-tema="carbon"] body { font-size: 14px; letter-spacing: .16px; line-height: 1.43; }
+[data-tema="carbon"] a { color: var(--cds-link); }
+
+/* UI Shell header */
+[data-tema="carbon"] .nav { background: #161616; border-bottom: 1px solid #393939; padding-block: 0; height: 48px; backdrop-filter: none; }
+[data-tema="carbon"] .nav a { color: #c6c6c6; font-size: 14px; } [data-tema="carbon"] .nav ul a:hover { color: #f4f4f4; }
+[data-tema="carbon"] .nav__marca { color: #f4f4f4 !important; font-weight: 600; padding-right: 1rem; border-right: 1px solid #393939; }
+[data-tema="carbon"] .nav__marca::after { content: " Portfólio"; font-weight: 400; }
+[data-tema="carbon"] .nav ul { height: 48px; } [data-tema="carbon"] .nav li { display: flex; } [data-tema="carbon"] .nav ul a { display: flex; align-items: center; padding: 0 .5rem; }
+
+/* 2x Grid (16 colunas) */
+[data-tema="carbon"] .pagina { padding: 0 2rem; }
+@media (min-width: 1056px) { [data-tema="carbon"] .hero--split { grid-template-columns: repeat(16, 1fr); gap: 2rem; } [data-tema="carbon"] .hero__texto { grid-column: 1 / 11; } [data-tema="carbon"] .hero .foto { grid-column: 12 / 17; } }
+[data-tema="carbon"] .hero__nome { font-size: clamp(2.625rem, 5vw, 3.75rem); font-weight: 300; letter-spacing: 0; } /* expressive heading */
+[data-tema="carbon"] .hero__titulo { color: var(--fg); font-weight: 400; }
+[data-tema="carbon"] .secao { border-top: 1px solid var(--border); padding: 3rem 0; }
+[data-tema="carbon"] .secao__titulo { font-size: 2rem; font-weight: 400; }
+[data-tema="carbon"] .foto img, [data-tema="carbon"] .foto__fallback { border-radius: 0; }
+
+/* Botões Carbon */
+[data-tema="carbon"] .btn { border-radius: 0; min-height: 48px; min-width: 10rem; padding: .7rem 4rem .7rem 1rem; border: 1px solid var(--cds-interactive); color: var(--cds-interactive); background: transparent; justify-content: space-between; }
+[data-tema="carbon"] .btn--primary { background: var(--cds-button-primary); color: #fff; border-color: transparent; }
+[data-tema="carbon"] .btn--primary:hover { background: #0050e6; filter: none; }
+[data-tema="carbon"] .btn--text { min-width: 0; height: auto; padding: 0; border: 0; color: var(--cds-link); }
+[data-tema="carbon"] .hero .btn--primary::after, [data-tema="carbon"] .contatos .btn::after { content: "→"; }
+
+/* Tiles */
+[data-tema="carbon"] .grid { gap: 1px; background: var(--border); border: 1px solid var(--border); }
+[data-tema="carbon"] .card { border: 0; border-radius: 0; background: var(--cds-layer-01); padding: 1rem 1rem 1.5rem; min-height: 14rem; transition: background var(--dur) var(--ease); }
+[data-tema="carbon"] .card:hover { background: var(--cds-layer-hover); }
+[data-tema="carbon"] .card h3 { font-size: 1.25rem; font-weight: 400; }
+[data-tema="carbon"] .card__resultado { color: var(--fg); font-weight: 600; }
+/* Tags Carbon */
+[data-tema="carbon"] .tag { background: var(--cds-tag-blue-bg); color: var(--cds-tag-blue-fg); border: 0; border-radius: 24px; font-size: 12px; padding: 0 .5rem; line-height: 24px; }
+
+/* Tabs (line) */
+[data-tema="carbon"] .filtro--tabs { gap: 0; border-bottom: 1px solid var(--border); }
+[data-tema="carbon"] .filtro--tabs .filtro__btn { border: 0; border-radius: 0; border-bottom: 2px solid var(--border); margin-bottom: -1px; padding: .75rem 1rem; color: var(--muted); background: none; }
+[data-tema="carbon"] .filtro--tabs .filtro__btn[aria-selected="true"] { border-bottom-color: var(--cds-interactive); color: var(--fg); font-weight: 600; background: none; }
+
+/* Progress indicator (experiência) */
+@media (min-width: 900px) {
+  [data-tema="carbon"] .exps--progress { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  [data-tema="carbon"] .exps--progress .exp { grid-template-columns: 1fr; gap: .5rem; border-top: 2px solid var(--cds-border-strong); padding: 1rem 1rem 0 0; }
+  [data-tema="carbon"] .exps--progress .exp--atual { border-top-color: var(--cds-interactive); }
+  [data-tema="carbon"] .exps--progress .exp:first-child { grid-column: 1 / -1; }
+}
+[data-tema="carbon"] .exp__marcador { background: none !important; width: auto; height: auto; justify-self: start; color: var(--cds-interactive); font-size: 1.1rem; margin: 0; }
+[data-tema="carbon"] .frentes li { border-radius: 0; background: var(--cds-layer-01); border: 0; border-left: 3px solid var(--cds-interactive); }
+
+/* Data table */
+[data-tema="carbon"] .busca input { border: 0; border-bottom: 1px solid var(--cds-border-strong); background: var(--cds-layer-01); height: 40px; }
+[data-tema="carbon"] .tabela { background: var(--cds-layer-01); font-size: 14px; }
+[data-tema="carbon"] .tabela thead th { background: var(--cds-layer-02); font-weight: 600; height: 48px; }
+[data-tema="carbon"] .tabela td { border-bottom: 1px solid var(--border); height: 48px; }
+[data-tema="carbon"] .tabela tbody tr:hover td { background: var(--cds-layer-hover); }
+
+/* Métricas em tiles */
+[data-tema="carbon"] .numeros { gap: 1px; background: var(--border); border: 1px solid var(--border); }
+[data-tema="carbon"] .numero { border: 0; border-radius: 0; background: var(--cds-layer-01); }
+[data-tema="carbon"] .numero__valor { font-weight: 300; font-size: 2.625rem; color: var(--fg); }
+[data-tema="carbon"] .cert__icone { color: var(--cds-support-success); }
+[data-tema="carbon"] .fluxo__no { border-radius: 0; background: var(--cds-layer-01); border: 0; border-top: 3px solid var(--cds-interactive); }
+
+/* Trilha: Carbon Progress indicator num painel g100 (cantos retos, linha azul até o passo atual, Plex) */
+[data-tema="carbon"] .trilha { --tr-bg: #262626; --tr-fg: #f4f4f4; --tr-muted: #c6c6c6; --tr-border: #393939; --tr-line: #6f6f6f;
+  --tr-accent: #4589ff; --tr-on-accent: #161616; --tr-radius: 0; --tr-dot: 16px; --tr-dot-bg: #262626; --tr-size: 14px; --tr-gap: 1.25rem;
+  --tr-shadow: 0 2px 6px rgb(0 0 0 / .3); padding: .75rem 1rem; letter-spacing: .16px; font-weight: 400; }
+[data-tema="carbon"] .trilha__paradas { align-items: flex-start; }
+[data-tema="carbon"] .trilha__paradas::before { display: none; }
+[data-tema="carbon"] .parada { align-items: flex-start; gap: .4rem; padding: 0; min-width: 88px; border-top: 2px solid #6f6f6f; padding-top: .5rem; margin-right: 2px; }
+[data-tema="carbon"] .parada[aria-current="page"] { border-top-color: #4589ff; }
+[data-tema="carbon"] .parada__ponto { font-size: 0; border-width: 1px; border-color: #c6c6c6; }
+[data-tema="carbon"] .parada[aria-current="page"] .parada__ponto { background: transparent; border: 0; box-shadow: inset 0 0 0 1px #4589ff, inset 0 0 0 4px #262626, inset 0 0 0 8px #4589ff; transform: none; }
+[data-tema="carbon"] .parada__nome { font-size: 12px; }
+[data-tema="carbon"] .trilha__extras { border-left-color: #393939; }
+[data-tema="carbon"] .trilha__sobre { color: #78a9ff; }
+[data-tema="carbon"] .trilha__modo { border-radius: 0; border: 0; background: #393939; height: 32px; padding: 0 .75rem; }
+/* Contatos: seta à direita, alinhada ao centro do botão */
+[data-tema="carbon"] .contatos .btn { position: relative; padding-right: 3rem; }
+[data-tema="carbon"] .contatos .btn::after { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); }
+@media (max-width: 860px) { [data-tema="carbon"] .trilha.is-aberta .parada { min-width: 0; margin-right: 0; } [data-tema="carbon"] .trilha.is-aberta .parada__nome { text-align: left; } }
+/* Contraste AA no subtítulo dos contatos */
+[data-tema="carbon"] .contatos .btn:not(.btn--primary) .contato__texto { color: var(--cds-link); }
+[data-tema="carbon"] .contatos .btn--primary .contato__texto { color: #fff; }

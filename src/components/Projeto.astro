@@ -1,0 +1,61 @@
+---
+// Página de projeto: o template da seção 4 do perfil (o que é, dor, finalidade, arquitetura, papel, resultados, stack).
+import type { CollectionEntry } from "astro:content";
+import { perfil } from "../data/perfil";
+import type { Tema } from "../data/temas";
+import Nav from "./Nav.astro";
+import Secao from "./Secao.astro";
+import Tags from "./Tags.astro";
+
+interface Props { tema: Tema; projeto: CollectionEntry<"projetos">; anterior?: CollectionEntry<"projetos">; proximo?: CollectionEntry<"projetos"> }
+const { tema, projeto, anterior, proximo } = Astro.props;
+const d = projeto.data, L = tema.labels, V = tema.layout;
+const inicio = `/${tema.id}/`;
+const catNome = (id: string) => perfil.categorias.find((c) => c.id === id)?.nome ?? id;
+---
+<Nav tema={tema} base={inicio} />
+<main id="conteudo" tabindex="-1" class="pagina pagina--projeto">
+  <header class="hero hero--projeto" id="inicio">
+    <a class="btn btn--text voltar" href={`${inicio}#projetos`}>{L.voltar}</a>
+    <p class="hero__eyebrow">{d.cliente} · {d.periodo} · {d.status}</p>
+    <h1 class="hero__nome">{d.titulo}</h1>
+    <p class="hero__titulo">{d.sub}</p>
+    {d.papelResumo && <p class="hero__frase">{d.papelResumo}</p>}
+    <ul class="tags" aria-label="Áreas">{d.cats.map((k) => <li class="tag tag--cat">{catNome(k)}</li>)}</ul>
+  </header>
+
+  <Secao id="oque" titulo="O que é"><p>{d.resumo}</p></Secao>
+  <Secao id="dor" titulo="A dor"><p>{d.dor}</p></Secao>
+  <Secao id="finalidade" titulo="Finalidade"><p>{d.finalidade}</p></Secao>
+
+  <Secao id="arquitetura" titulo="Arquitetura">
+    <figure class="diagrama">
+      <ol class="fluxo" aria-label="Fluxo principal, em ordem">
+        {d.arquitetura.map((n) => <li class="fluxo__no"><strong>{n.no}</strong><span>{n.tipo}</span></li>)}
+      </ol>
+      {d.ramos.length > 0 && <p class="fluxo__ramos"><span>Também faz parte:</span> {d.ramos.join(" · ")}</p>}
+      <figcaption class="muted">Fluxo principal da solução, da entrada até as integrações.</figcaption>
+    </figure>
+  </Secao>
+
+  <Secao id="papel" titulo="O que eu fiz"><ul class="lista">{d.papel.map((x) => <li>{x}</li>)}</ul></Secao>
+
+  <Secao id="resultados" titulo="Resultados">
+    <ul class={`numeros numeros--${V.numeros}`}>
+      {d.resultados.map((r) => (
+        <li class="numero">
+          {V.numeros === "hp" && <span class="numero__barra" style="--pct:100%" aria-hidden="true"></span>}
+          <span class="numero__valor">{r.valor}</span><span class="numero__rotulo">{r.rotulo}</span>
+        </li>
+      ))}
+    </ul>
+  </Secao>
+
+  <Secao id="stack" titulo="Stack"><Tags itens={d.stack} /></Secao>
+
+  <nav class="secao paginacao" aria-label="Outros projetos">
+    {anterior ? <a class="btn" href={`/${tema.id}/projetos/${anterior.id}/`} rel="prev"><span class="muted">← Anterior</span><span class="contato__texto">{anterior.data.titulo}</span></a> : <span></span>}
+    {proximo ? <a class="btn" href={`/${tema.id}/projetos/${proximo.id}/`} rel="next"><span class="muted">Próximo →</span><span class="contato__texto">{proximo.data.titulo}</span></a> : <span></span>}
+  </nav>
+  <p class="secao"><a class="btn btn--primary" href={`${inicio}#projetos`}>{L.voltar}</a></p>
+</main>

@@ -1,0 +1,122 @@
+/* Tema A: 8-bit / retrô. Paleta PICO-8, bordas pixeladas (box-shadow em degraus, como o NES.css),
+   sombras duras, sem gradiente. Fonte pixel (Press Start 2P) só em títulos; texto corrido legível.
+   Referências: NES.css (nostalgic-css.github.io/NES.css), 8bitcn/ui, RPGUI, paleta PICO-8. */
+/* Fontes hospedadas no próprio site (sem Google Fonts) */
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/press-start-2p-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pixelify-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+[data-tema="8bit"] {
+  --p8-black: #000000; --p8-navy: #1d2b53; --p8-purple: #7e2553; --p8-green-d: #008751; --p8-brown: #ab5236; --p8-gray-d: #5f574f;
+  --p8-gray: #c2c3c7; --p8-white: #fff1e8; --p8-red: #ff004d; --p8-orange: #ffa300; --p8-yellow: #ffec27; --p8-green: #00e436;
+  --p8-blue: #29adff; --p8-lavender: #83769c; --p8-pink: #ff77a8; --p8-peach: #ffccaa;
+  --bg: var(--p8-navy); --fg: var(--p8-white); --muted: var(--p8-gray); --surface: #0f1a38; --surface-2: #26355f; --border: var(--p8-black);
+  --primary: var(--p8-yellow); --on-primary: var(--p8-black); --accent: var(--p8-blue);
+  --radius: 0; --radius-sm: 0; --gap: 1.25rem; --maxw: 1040px;
+  --font-head: "Press Start 2P", monospace; --font-body: "Pixelify Sans", system-ui, sans-serif; --font-mono: "Press Start 2P", monospace;
+  --px: 4px; --focus: 4px solid var(--p8-yellow);
+  /* borda pixelada em degraus */
+  --pixel-border: 0 calc(var(--px) * -1) 0 0 var(--p8-black), 0 var(--px) 0 0 var(--p8-black), calc(var(--px) * -1) 0 0 0 var(--p8-black), var(--px) 0 0 0 var(--p8-black);
+}
+[data-tema="8bit"] body { font-size: 18px; line-height: 1.55; image-rendering: pixelated;
+  background-image: radial-gradient(var(--p8-white) 1px, transparent 1px); background-size: 64px 64px; background-color: var(--bg); }
+[data-tema="8bit"] *, [data-tema="8bit"] *::before { border-radius: 0 !important; }
+[data-tema="8bit"] h1, [data-tema="8bit"] h2, [data-tema="8bit"] h3 { font-weight: 400; line-height: 1.5; text-transform: uppercase; }
+[data-tema="8bit"] h3 { font-size: .75rem !important; }
+[data-tema="8bit"] a { color: var(--p8-blue); }
+[data-tema="8bit"] ::selection { background: var(--p8-pink); color: var(--p8-black); }
+
+/* HUD (nav) */
+[data-tema="8bit"] .nav { background: var(--p8-black); border-bottom: var(--px) solid var(--p8-white); backdrop-filter: none; }
+[data-tema="8bit"] .nav a { font-family: var(--font-head); font-size: .55rem; color: var(--p8-white); text-transform: uppercase; }
+[data-tema="8bit"] .nav ul a:hover, [data-tema="8bit"] .nav ul a:focus-visible { color: var(--p8-yellow); }
+[data-tema="8bit"] .nav ul a:hover::before { content: "▶ "; }
+[data-tema="8bit"] .nav__marca { color: var(--p8-red) !important; }
+
+/* Tela de título */
+[data-tema="8bit"] .hero--title { text-align: center; justify-items: center; min-height: 88vh; align-content: center; gap: 1.25rem; }
+[data-tema="8bit"] .hero__eyebrow { font-family: var(--font-head); font-size: .7rem; color: var(--p8-green); justify-content: center; }
+[data-tema="8bit"] .hero__nome { font-size: clamp(1.4rem, 5vw, 2.75rem); color: var(--p8-yellow); text-shadow: var(--px) var(--px) 0 var(--p8-red), calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--p8-black); }
+[data-tema="8bit"] .hero__titulo { font-family: var(--font-head); font-size: clamp(.6rem, 1.8vw, .85rem); color: var(--p8-white); line-height: 1.8; }
+[data-tema="8bit"] .hero__frase { color: var(--p8-peach); }
+[data-tema="8bit"] .foto { width: min(200px, 55vw); box-shadow: var(--pixel-border), calc(var(--px) * 2) calc(var(--px) * 2) 0 calc(var(--px)) var(--p8-black); background: var(--p8-blue); }
+[data-tema="8bit"] .foto img { width: 100%; height: 100%; object-fit: cover; }
+[data-tema="8bit"] .foto__fallback { font-family: var(--font-head); font-size: 2.5rem; background: var(--p8-blue); color: var(--p8-black); }
+[data-tema="8bit"] .blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Botões (NES.css) */
+[data-tema="8bit"] .btn { font-family: var(--font-head); font-size: .6rem; text-transform: uppercase; padding: .9rem 1.1rem; border: 0; background: var(--p8-white); color: var(--p8-black);
+  box-shadow: var(--pixel-border), inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 var(--p8-gray); margin: var(--px); transition: none; }
+[data-tema="8bit"] .btn:hover { background: #fff; } [data-tema="8bit"] .btn:active { box-shadow: var(--pixel-border), inset var(--px) var(--px) 0 0 var(--p8-gray); }
+[data-tema="8bit"] .btn--primary { background: var(--p8-yellow); box-shadow: var(--pixel-border), inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 var(--p8-orange); }
+[data-tema="8bit"] .btn--text { background: none; box-shadow: none; color: var(--p8-blue); padding: .5rem 0; margin: 0; }
+[data-tema="8bit"] .hero__start { font-size: .8rem; padding: 1.1rem 1.5rem; }
+
+/* Caixas de diálogo / cards */
+[data-tema="8bit"] .secao { border: 0; }
+[data-tema="8bit"] .secao__titulo { font-size: clamp(.9rem, 2.4vw, 1.2rem); color: var(--p8-yellow); display: flex; align-items: center; gap: .75rem; }
+[data-tema="8bit"] .secao__titulo::before { content: ""; width: 16px; height: 16px; background: var(--p8-red); box-shadow: 4px 4px 0 var(--p8-black); }
+[data-tema="8bit"] .card, [data-tema="8bit"] .numero, [data-tema="8bit"] .frentes li, [data-tema="8bit"] .ficha, [data-tema="8bit"] .inv, [data-tema="8bit"] .fluxo__no, [data-tema="8bit"] .sobre__texto {
+  background: var(--surface); border: 0; box-shadow: var(--pixel-border), calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--p8-black); padding: 1.25rem; margin: var(--px); }
+[data-tema="8bit"] .card h3 a { color: var(--p8-white); }
+[data-tema="8bit"] .ficha { padding: 1rem 1.25rem; outline: var(--px) solid var(--p8-white); outline-offset: calc(var(--px) * -3); }
+[data-tema="8bit"] .ficha dt { font-family: var(--font-head); font-size: .55rem; color: var(--p8-green); text-transform: uppercase; align-self: center; }
+[data-tema="8bit"] .ficha div { border-bottom: 2px dotted var(--p8-gray-d); }
+
+/* Fases (missões) */
+[data-tema="8bit"] .missao__fase { font-family: var(--font-head); font-size: .5rem; color: var(--p8-green); margin: 0; text-transform: uppercase; }
+[data-tema="8bit"] .missao__dif { color: var(--p8-orange); font-size: .9rem; margin: 0; letter-spacing: .1em; }
+[data-tema="8bit"] .missao__recompensa { background: var(--p8-purple); padding: .5rem .75rem; color: var(--p8-white); margin-top: auto; }
+[data-tema="8bit"] .missao__recompensa span { font-family: var(--font-head); font-size: .5rem; color: var(--p8-yellow); display: block; text-transform: uppercase; margin-bottom: .25rem; }
+[data-tema="8bit"] .tag { font-family: var(--font-body); font-size: .8rem; background: var(--p8-gray-d); color: var(--p8-white); border: 0; padding: .1rem .5rem; }
+
+/* Filtro */
+[data-tema="8bit"] .filtro__btn { font-family: var(--font-head); font-size: .55rem; text-transform: uppercase; border: 0; background: var(--surface-2); color: var(--p8-white); box-shadow: var(--pixel-border); padding: .7rem .9rem; margin: var(--px); }
+[data-tema="8bit"] .filtro__btn[aria-pressed="true"] { background: var(--p8-green); color: var(--p8-black); }
+[data-tema="8bit"] .filtro__btn[aria-pressed="true"]::before { content: "▶ "; }
+
+/* Mapa do mundo (experiência) */
+[data-tema="8bit"] .exps--map { gap: 2rem; }
+[data-tema="8bit"] .exp { grid-template-columns: 4rem 1fr; }
+[data-tema="8bit"] .exp__marcador { width: 3.25rem; height: 3.25rem; border-radius: 0; background: var(--p8-green-d) !important; color: var(--p8-black); font-family: var(--font-head); font-size: .6rem; display: grid; place-items: center; box-shadow: var(--pixel-border); margin-top: 0; }
+[data-tema="8bit"] .exp--atual .exp__marcador { background: var(--p8-red) !important; animation: blink 1.2s steps(1) infinite; }
+[data-tema="8bit"] .exp__org { color: var(--p8-peach); }
+
+/* Inventário */
+[data-tema="8bit"] .inv h3 { color: var(--p8-yellow); }
+[data-tema="8bit"] .slot { background: var(--p8-black); color: var(--p8-white); padding: .35rem .6rem; font-size: .85rem; box-shadow: inset 0 0 0 2px var(--p8-gray-d); }
+[data-tema="8bit"] .slot:hover { box-shadow: inset 0 0 0 2px var(--p8-yellow); }
+
+/* Status: HP/XP */
+[data-tema="8bit"] .numero { gap: .5rem; }
+[data-tema="8bit"] .numero__barra { display: block; height: 16px; background: var(--p8-black); box-shadow: inset 0 0 0 2px var(--p8-white); position: relative; }
+[data-tema="8bit"] .numero__barra::after { content: ""; position: absolute; inset: 4px; right: auto; width: calc(var(--pct) - 8px); background: repeating-linear-gradient(90deg, var(--p8-green) 0 8px, var(--p8-green-d) 8px 10px); }
+[data-tema="8bit"] .numero__valor { font-family: var(--font-head); font-size: 1.1rem; color: var(--p8-yellow); }
+[data-tema="8bit"] .numero__projeto { color: var(--p8-white); }
+
+/* Conquistas e Continue? */
+[data-tema="8bit"] .card--cert { background: var(--p8-purple); }
+[data-tema="8bit"] .card--cert .muted { color: var(--p8-peach); }
+[data-tema="8bit"] .continue { font-family: var(--font-head); font-size: clamp(1rem, 3vw, 1.6rem); color: var(--p8-white); text-align: center; margin: 1rem 0 2rem; }
+[data-tema="8bit"] .continue .blink { color: var(--p8-red); }
+[data-tema="8bit"] .contatos { justify-content: center; }
+[data-tema="8bit"] .contato__texto { font-family: var(--font-body); text-transform: none; font-size: .75rem; margin-top: .35rem; }
+[data-tema="8bit"] .fluxo__no strong { font-family: var(--font-head); font-size: .55rem; color: var(--p8-yellow); text-transform: uppercase; margin-bottom: .4rem; }
+[data-tema="8bit"] .fluxo__no:not(:last-child)::after { content: "►"; color: var(--p8-yellow); }
+[data-tema="8bit"] .muted { color: var(--p8-gray); }
+
+/* Trilha: caixa de diálogo NES, paradas como fases de um mapa, cursor ▶ na fase ativa */
+[data-tema="8bit"] .trilha { --tr-bg: var(--p8-black); --tr-fg: var(--p8-white); --tr-muted: var(--p8-gray); --tr-border: transparent; --tr-line: var(--p8-gray-d);
+  --tr-accent: var(--p8-yellow); --tr-on-accent: var(--p8-black); --tr-radius: 0; --tr-dot: 30px; --tr-dot-radius: 0; --tr-dot-bg: var(--p8-navy);
+  --tr-font: var(--font-head); --tr-size: 9px;
+  box-shadow: 0 -4px 0 0 var(--p8-white), 0 4px 0 0 var(--p8-white), -4px 0 0 0 var(--p8-white), 4px 0 0 0 var(--p8-white), 8px 8px 0 4px var(--p8-black);
+  padding: .8rem 1rem; text-transform: uppercase; }
+[data-tema="8bit"] .trilha__paradas::before { height: 4px; background: repeating-linear-gradient(90deg, var(--p8-gray-d) 0 8px, transparent 8px 12px); }
+[data-tema="8bit"] .parada__ponto { border: 0; box-shadow: inset 0 0 0 3px var(--p8-gray-d); font-size: 9px; }
+[data-tema="8bit"] .parada[aria-current="page"] .parada__ponto { box-shadow: inset 0 0 0 3px var(--p8-orange); transform: translateY(-4px); }
+[data-tema="8bit"] .parada[aria-current="page"] .parada__nome::before { content: "▶"; color: var(--p8-yellow); margin-right: 3px; animation: blink 1s steps(1) infinite; }
+[data-tema="8bit"] .parada__nome { font-size: 7px; }
+[data-tema="8bit"] .trilha__extras { border-left: 4px solid var(--p8-gray-d); }
+[data-tema="8bit"] .trilha__sobre { color: var(--p8-blue); font-size: 8px; }
+[data-tema="8bit"] .card--cert .btn--text { color: var(--p8-yellow); } /* contraste AA sobre o roxo */

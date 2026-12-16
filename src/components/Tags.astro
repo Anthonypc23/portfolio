@@ -1,0 +1,5 @@
+---
+interface Props { itens: readonly string[]; rotulo?: string }
+const { itens, rotulo = "Stack" } = Astro.props;
+---
+<ul class="tags" aria-label={rotulo}>{itens.map((s) => <li class="tag">{s}</li>)}</ul>

@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import Projeto from "../../../components/Projeto.astro";
+import { temas, TEMA_PADRAO, type Tema } from "../../../data/temas";
+import { projetosOrdenados } from "../../../lib/dados";
+import { perfil } from "../../../data/perfil";
+
+export async function getStaticPaths() {
+  const projetos = await projetosOrdenados();
+  return temas.flatMap((tema) => projetos.map((projeto, i) => ({
+    params: { tema: tema.id, slug: projeto.id },
+    props: { tema, projeto, anterior: projetos[i - 1], proximo: projetos[i + 1] },
+  })));
+}
+type P = { tema: Tema; projeto: CollectionEntry<"projetos">; anterior?: CollectionEntry<"projetos">; proximo?: CollectionEntry<"projetos"> };
+const { tema, projeto, anterior, proximo } = Astro.props as P;
+const d = projeto.data;
+const caminho = `projetos/${projeto.id}/`;
+---
+<Base tema={tema} titulo={`${d.titulo} · ${perfil.pessoa.nomeCurto}`} descricao={`${d.resumo} Resultado: ${d.resultado}.`}
+  caminho={caminho} canonico={`/${TEMA_PADRAO}/${caminho}`}>
+  <Projeto tema={tema} projeto={projeto} anterior={anterior} proximo={proximo} />
+</Base>

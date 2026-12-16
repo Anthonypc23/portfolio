@@ -1,0 +1,85 @@
+/* Tema D: Geist (Vercel). Tokens aproximados do sistema oficial: escala de cinzas de alto contraste,
+   Geist Sans + Geist Mono, bordas finas, raio pequeno. Referência: vercel.com/geist */
+/* Fontes hospedadas no próprio site (sem Google Fonts) */
+@font-face{font-family:'Geist';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/geist-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/geist-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/geist-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/geist-sans-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/geist-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/geist-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+[data-tema="geist"] {
+  --bg: #ffffff; --fg: #171717; --muted: #666666; --surface: #ffffff; --surface-2: #f2f2f2; --border: #ebebeb;
+  --primary: #171717; --on-primary: #ffffff; --accent: #006bff;
+  --radius: 6px; --radius-sm: 4px; --gap: 1rem; --maxw: 1080px;
+  --font-body: "Geist", system-ui, sans-serif; --font-head: "Geist", system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, monospace;
+  --focus: 2px solid #006bff;
+}
+[data-tema="geist"][data-modo="dark"] {
+  --bg: #0a0a0a; --fg: #ededed; --muted: #a1a1a1; --surface: #0a0a0a; --surface-2: #1a1a1a; --border: #2e2e2e;
+  --primary: #ededed; --on-primary: #0a0a0a; --accent: #52a8ff;
+}
+[data-tema="geist"] body { font-size: 15px; letter-spacing: -.005em; overflow-x: clip; }
+[data-tema="geist"] h1, [data-tema="geist"] h2 { letter-spacing: -.04em; font-weight: 600; }
+[data-tema="geist"] .nav { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+[data-tema="geist"] .nav__marca { font-family: var(--font-mono); }
+[data-tema="geist"] .nav a { color: var(--muted); font-size: .875rem; } [data-tema="geist"] .nav ul a:hover { color: var(--fg); }
+
+/* fundo com grid, típico da estética Vercel */
+[data-tema="geist"] .hero { position: relative; }
+[data-tema="geist"] .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px; mask-image: radial-gradient(ellipse at 30% 40%, #000 20%, transparent 70%); }
+[data-tema="geist"] .hero__titulo { color: var(--fg); font-weight: 500; }
+[data-tema="geist"] .hero__cmd { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); font-family: var(--font-mono); font-size: .8rem; line-height: 1.7; overflow-x: auto; }
+[data-tema="geist"] .foto img, [data-tema="geist"] .foto__fallback { border-radius: 12px; border: 1px solid var(--border); }
+[data-tema="geist"] .foto__fallback { font-family: var(--font-mono); }
+
+[data-tema="geist"] .secao { border-top: 1px solid var(--border); }
+[data-tema="geist"] .secao__titulo { font-size: 1.5rem; }
+[data-tema="geist"] .btn { min-height: 40px; padding: .5rem .9rem; font-weight: 500; font-size: .875rem; }
+[data-tema="geist"] .btn--text { height: auto; padding: 0; color: var(--accent); }
+[data-tema="geist"] .card, [data-tema="geist"] .numero, [data-tema="geist"] .frentes li { box-shadow: 0 0 0 1px var(--border); border: 0; }
+[data-tema="geist"] .card:hover { box-shadow: 0 0 0 1px var(--muted); }
+[data-tema="geist"] .tag { font-family: var(--font-mono); font-size: .72rem; border-radius: var(--radius-sm); background: var(--surface-2); border-color: transparent; }
+
+/* Filtro segmentado */
+[data-tema="geist"] .filtro--segmented { display: inline-flex; gap: 0; padding: 3px; background: var(--surface-2); border-radius: var(--radius); border: 1px solid var(--border); }
+[data-tema="geist"] .filtro--segmented .filtro__btn { border: 0; border-radius: 4px; padding: .35rem .8rem; color: var(--muted); }
+[data-tema="geist"] .filtro--segmented .filtro__btn[aria-selected="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+
+/* Projetos como deployments */
+[data-tema="geist"] .deploy:hover { background: var(--surface-2); }
+[data-tema="geist"] .deploy__resultado { color: var(--fg); font-weight: 500; }
+[data-tema="geist"] .dot--ok { background: #45a557; box-shadow: 0 0 0 3px color-mix(in srgb, #45a557 25%, transparent); }
+[data-tema="geist"] .dot--build { background: #f5a623; }
+[data-tema="geist"] .badge { font-family: var(--font-mono); }
+
+/* Stack como lista mono */
+[data-tema="geist"] .comps .comp { padding: 1rem 0; border-top: 1px solid var(--border); }
+[data-tema="geist"] .comps .tags .tag { background: none; padding: 0 .4rem 0 0; }
+[data-tema="geist"] .comps .tags .tag::before { content: "▸ "; color: var(--muted); }
+
+/* Métricas de dashboard */
+[data-tema="geist"] .numeros--metrics .numero__valor { font-family: var(--font-mono); font-weight: 500; color: var(--fg); font-size: 1.75rem; letter-spacing: -.03em; }
+[data-tema="geist"] .numero__projeto { font-family: var(--font-mono); }
+[data-tema="geist"] .card__resultado { color: var(--fg); font-family: var(--font-mono); font-size: .85rem; }
+[data-tema="geist"] .cert__icone { color: #45a557; }
+
+/* Diagrama com estética de painel de infraestrutura */
+[data-tema="geist"] .fluxo__no { font-family: var(--font-mono); font-size: .85rem; box-shadow: 0 0 0 1px var(--border); border: 0; }
+[data-tema="geist"] .fluxo__no strong { font-weight: 500; }
+[data-tema="geist"] .fluxo__no:not(:last-child)::after { content: ""; width: 1.5rem; height: 1px; right: -1.9rem; background: var(--muted); }
+[data-tema="geist"] .exp--atual .exp__marcador { background: #45a557; }
+
+/* Trilha: toolbar estilo Vercel (fundo invertido, borda fina, Geist Mono, ativo com anel) */
+[data-tema="geist"] .trilha { --tr-bg: #0a0a0a; --tr-fg: #ededed; --tr-muted: #a1a1a1; --tr-border: #2e2e2e; --tr-line: #2e2e2e;
+  --tr-accent: #ededed; --tr-on-accent: #0a0a0a; --tr-radius: 12px; --tr-dot: 24px; --tr-dot-radius: 6px; --tr-dot-bg: #1a1a1a;
+  --tr-font: var(--font-mono); --tr-size: 12px; --tr-shadow: 0 0 0 1px rgb(255 255 255 / .04), 0 16px 32px rgb(0 0 0 / .35); }
+[data-tema="geist"][data-modo="dark"] .trilha { --tr-bg: #ededed; --tr-fg: #171717; --tr-muted: #666; --tr-border: #d4d4d4; --tr-line: #d4d4d4; --tr-accent: #171717; --tr-on-accent: #fff; --tr-dot-bg: #fff; }
+[data-tema="geist"] .trilha__paradas::before { height: 1px; }
+[data-tema="geist"] .parada__ponto { border-width: 1px; font-size: 10px; font-weight: 500; }
+[data-tema="geist"] .parada[aria-current="page"] .parada__ponto { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tr-accent) 25%, transparent); }
+[data-tema="geist"] .trilha__sobre { color: #52a8ff; }
+[data-tema="geist"][data-modo="dark"] .trilha__sobre { color: #006bff; }
+[data-tema="geist"] .trilha__modo { border-radius: 6px; }

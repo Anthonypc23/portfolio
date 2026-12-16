@@ -1,0 +1,26 @@
+---
+// Seletor de design system. Cada opção é um link para a mesma página no outro tema:
+// funciona sem JavaScript; com JS, preserva a posição de leitura e anuncia a troca.
+import { temas, type Tema } from "../data/temas";
+interface Props { tema: Tema; caminho: string }
+const { tema, caminho } = Astro.props;
+---
+<aside id="trilha" class="trilha" aria-label="Seletor de design system" data-tema-atual={tema.id}>
+  <button type="button" class="trilha__toggle" aria-expanded="false" aria-controls="trilha-painel">
+    <span class="trilha__toggle-ic" aria-hidden="true">◆</span><span class="trilha__toggle-txt">Design system</span><span class="trilha__atual">{tema.nome}</span>
+  </button>
+  <div class="trilha__painel" id="trilha-painel">
+    <p class="trilha__rotulo" id="trilha-rotulo">Ver este portfólio em:</p>
+    <nav class="trilha__paradas" aria-labelledby="trilha-rotulo">
+      {temas.map((t) => (
+        <a class="parada" data-ds={t.id} href={`/${t.id}/${caminho}`} aria-current={t.id === tema.id ? "page" : undefined} title={t.nomeLongo}>
+          <span class="parada__ponto" aria-hidden="true">{t.letra}</span><span class="parada__nome">{t.nome}</span>
+        </a>
+      ))}
+    </nav>
+    <div class="trilha__extras">
+      <a class="trilha__sobre" href={tema.ref} target="_blank" rel="noopener">Sobre {tema.nome} <span aria-hidden="true">↗</span><span class="sr-only"> ({tema.refNome}, abre em nova aba)</span></a>
+      {tema.dark && <button type="button" class="trilha__modo" aria-pressed="true"><span aria-hidden="true">☾</span> Escuro</button>}
+    </div>
+  </div>
+</aside>

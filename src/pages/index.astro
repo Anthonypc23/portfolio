@@ -1,0 +1,12 @@
+---
+// Raiz "/": versão Geist (padrão). Quem já escolheu outro tema é levado direto para ele.
+import Base from "../layouts/Base.astro";
+import Home from "../components/Home.astro";
+import { temaPorId, TEMA_PADRAO } from "../data/temas";
+import { projetosOrdenados, tituloHome, descricaoHome, jsonldPessoa } from "../lib/dados";
+const tema = temaPorId(TEMA_PADRAO)!;
+const projetos = await projetosOrdenados();
+---
+<Base tema={tema} titulo={tituloHome} descricao={descricaoHome} caminho="" canonico="/" raiz jsonld={jsonldPessoa(Astro.site!)}>
+  <Home tema={tema} projetos={projetos} />
+</Base>

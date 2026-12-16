@@ -1,0 +1,7 @@
+---
+import { perfil } from "../data/perfil";
+const p = perfil.pessoa;
+---
+<figure class="foto">
+  <img src={p.foto} alt={`Foto de ${p.nomeCurto}`} width="620" height="620" loading="eager" fetchpriority="high" decoding="async" />
+</figure>

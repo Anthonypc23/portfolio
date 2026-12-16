@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Teste de responsividade</title>
+<style>
+  body { font: 13px system-ui; margin: 0; padding: 12px; background: #ddd; }
+  .linha { display: flex; gap: 12px; align-items: flex-start; overflow-x: auto; margin-bottom: 16px; }
+  figure { margin: 0; } figcaption { font-weight: 600; margin-bottom: 4px; }
+  iframe { border: 1px solid #888; background: #fff; height: 760px; }
+</style>
+</head>
+<body>
+<p>Uso: <code>teste-responsivo.html?tema=geist&amp;p=gol-voz</code>. A função <code>auditar()</code> roda no console e lista problemas.</p>
+<div class="linha" id="linha"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const larguras = (q.get("w") || "360,390,768,1024,1440").split(",").map(Number);
+  const alvo = "/" + (q.get("tema") || "geist") + "/" + (q.get("p") ? "projetos/" + q.get("p") + "/" : "");
+  const linha = document.getElementById("linha");
+  for (const w of larguras) {
+    const f = document.createElement("figure");
+    f.innerHTML = `<figcaption>${w}px</figcaption><iframe src="${alvo}" width="${w}" title="${w}px"></iframe>`;
+    linha.appendChild(f);
+  }
+  // Auditoria: overflow horizontal e texto cortado, em todas as larguras.
+  window.auditar = () => [...document.querySelectorAll("iframe")].map((fr) => {
+    const d = fr.contentDocument, w = fr.contentWindow, W = w.innerWidth, probs = [];
+    if (d.documentElement.scrollWidth > W + 1) probs.push(`página mais larga que a tela: ${d.documentElement.scrollWidth}px`);
+    for (const el of d.querySelectorAll("body *")) {
+      if (el.closest(".sr-only, [hidden], .trilha__painel") || el.matches("script, style, br")) continue;
+      const cs = w.getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden") continue;
+      const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+      const nome = el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "") + ` "${(el.textContent || "").trim().slice(0, 30)}"`;
+      const rolaX = el.closest(".nav ul, .tabela-wrap, .trilha__paradas, .filtro, .hero__cmd, pre");
+      if (!rolaX && cs.position !== "fixed" && (r.right > W + 1 || r.left < -1)) probs.push(`sai da tela (${Math.round(r.left)}→${Math.round(r.right)}): ${nome}`);
+      if (el.children.length === 0 || el.matches(".btn, .tag, .filtro__btn, .badge")) {
+        if (el.scrollWidth > el.clientWidth + 2 && cs.overflowX !== "auto" && cs.overflowX !== "scroll" && !rolaX) probs.push(`texto vaza na horizontal: ${nome}`);
+        if (el.scrollHeight > el.clientHeight + 2 && cs.overflowY !== "auto" && cs.overflowY !== "visible") probs.push(`texto cortado na vertical: ${nome}`);
+      }
+      if (el.matches(".btn, .filtro__btn, .tag, .badge")) {
+        for (const c of el.querySelectorAll("*")) { const rc = c.getBoundingClientRect(); if (rc.height && (rc.bottom > r.bottom + 1 || rc.top < r.top - 1)) probs.push(`conteúdo fora do botão: ${nome}`); }
+      }
+    }
+    return { largura: W, problemas: [...new Set(probs)].slice(0, 25), total: new Set(probs).size };
+  });
+</script>
+</body>
+</html>
