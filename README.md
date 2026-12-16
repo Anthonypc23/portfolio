@@ -28,11 +28,21 @@ npm run testar    # build + preview com /teste-responsivo.html?tema=geist (audit
 npm run deploy    # check + build + publica no Cloudflare Pages
 ```
 
+No ar: **https://anthony-richard.pages.dev**
+
 O deploy lê `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do ambiente (nunca do repositório).
 
 ## Adicionar um projeto
 
 Crie `src/content/projetos/<slug>.md` com os campos do schema (o que é, dor, finalidade, arquitetura, papel, resultados, stack). Se faltar algo, `npm run check` diz o quê. A página aparece nos 4 temas automaticamente.
+
+## Commits
+
+O histórico segue [Conventional Commits 1.0.0](https://www.conventionalcommits.org/): `<tipo>(escopo): descrição`, com os tipos `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` e `revert`, e `!` ou `BREAKING CHANGE:` para mudanças incompatíveis. O hook `.githooks/commit-msg` valida a mensagem; para ativá-lo depois de clonar:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Qualidade (16/12/2026)
 
