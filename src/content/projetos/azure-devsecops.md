@@ -1,6 +1,6 @@
 ---
 {
-  "ordem": 3,
+  "ordem": 4,
   "titulo": "Esteiras Azure DevOps com DevSecOps",
   "sub": "GitLab → Azure DevOps",
   "cliente": "Inspirali",

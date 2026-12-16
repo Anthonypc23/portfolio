@@ -170,3 +170,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 560px) { .paginacao { grid-template-columns: 1fr; } .paginacao a[rel="next"] { grid-column: 1; } }
 .card--missao .btn, .card--projeto .btn--text { margin-top: auto; align-self: flex-start; }
 .paginacao .btn .muted { color: inherit; font-size: .8rem; }
+.card--academico h3 a { color: inherit; }
+.card--academico .tags { margin-top: auto; }
+.hero--projeto .hero__acoes { margin-block: .5rem 1rem; }

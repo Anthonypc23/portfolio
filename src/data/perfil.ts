@@ -36,7 +36,7 @@ export const perfil = {
       texto: "IA aplicada, Cloud e DevOps em clientes enterprise.",
       frentes: [
         { cliente: "Alest (pré-venda)", periodo: "fev–mai/2026", frente: "Agentes de voz ElevenLabs e servidores MCP" },
-        { cliente: "Inspirali / Ânima Educação", periodo: "jun/2026 – atual", frente: "Time de IA: IA First, agente SRE, simulado com IA, Azure DevOps, Transferência Externa" },
+        { cliente: "Inspirali / Ânima Educação", periodo: "jun/2026 – atual", frente: "Time de IA: agente SRE, simulado com IA, Azure DevOps, Transferência Externa" },
         { cliente: "GOL Linhas Aéreas", periodo: "set/2026 – atual", frente: "Modernização do Portal de Despacho Operacional" },
         { cliente: "GOL Linhas Aéreas", periodo: "nov/2026", frente: "Migração do agente de voz do Zoom para a ElevenLabs" },
       ] },
@@ -52,6 +52,7 @@ export const perfil = {
     { id: "devops", nome: "DevOps" },
     { id: "ia", nome: "IA" },
     { id: "voz", nome: "Agentes de voz" },
+    { id: "produto", nome: "Produto próprio" },
   ],
 
   competencias: [
@@ -72,7 +73,35 @@ export const perfil = {
     { valor: "12", rotulo: "repositórios migrados com OIDC", projeto: "Azure DevOps", slug: "azure-devsecops" },
     { valor: "516", rotulo: "asserções, 0 falhas", projeto: "Portal de Despacho GOL", slug: "portal-despacho" },
     { valor: "~42%", rotulo: "dos leads recuperados", projeto: "Agente Meta Ads", slug: "agente-meta-ads" },
-    { valor: "US$ 30,6 mil", rotulo: "em consumo de LLM analisados", projeto: "FinOps de LLMs", slug: "finops-llm" },
+    { valor: "111 → 201", rotulo: "testes automatizados", projeto: "Simulado ENAMED", slug: "simulado-enamed" },
+  ],
+
+  // Repositórios públicos acadêmicos (GitHub). Descrições tiradas do README e do código de cada um.
+  academicos: [
+    { nome: "Jogo da Lixeira Ecológica", repo: "Jogo-Lixeira-Ecologica", ano: "2026",
+      texto: "Jogo educativo (APS) em que o jogador classifica 30 tipos de lixo em 6 lixeiras contra o relógio. Os níveis reduzem o tempo, e o ranking dos 5 melhores fica salvo em CSV.",
+      stack: ["Java 17", "Swing", "MVC"] },
+    { nome: "Calculadora de Carbono", repo: "APS-CALCULADORA-DE-CARBONO", ano: "2025",
+      texto: "App desktop (APS de Ciência da Computação) que calcula emissões de CO₂ a partir de 7 fatores de consumo e sugere 8 ações de compensação, com créditos de carbono, árvores e valor em R$.",
+      stack: ["Python", "CustomTkinter", "JSON"] },
+    { nome: "Transcritor", repo: "Transcritor", ano: "2025",
+      texto: "Interface desktop que transcreve arquivos de áudio com o modelo Whisper, da OpenAI.",
+      stack: ["Python", "Whisper", "Tkinter", "FFmpeg"] },
+    { nome: "Biblioteca", repo: "Biblioteca", ano: "2025",
+      texto: "Backend de sistema de biblioteca com as entidades de livro, leitor e empréstimo, persistidas em MySQL.",
+      stack: ["Java", "Spring Boot", "Spring Data JPA", "MySQL"] },
+    { nome: "To-Do List", repo: "To-Do-List", ano: "2025",
+      texto: "Lista de tarefas com API REST em Node.js (CRUD com validação em middleware), banco MySQL e front-end em JavaScript puro.",
+      stack: ["Node.js", "Express", "MySQL", "JavaScript"] },
+    { nome: "Lei de Ohm", repo: "NP1WEB", ano: "2025",
+      texto: "Página sobre a Lei de Ohm com simuladores interativos da 1ª e da 2ª lei.",
+      stack: ["HTML", "CSS", "JavaScript"] },
+    { nome: "Form LED", repo: "Form-led", ano: "2023",
+      texto: "Formulário de login com efeito de LED animado feito só com CSS.",
+      stack: ["HTML", "CSS"] },
+    { nome: "Sistema Escolar (POO)", repo: "POO_PROJETO", ano: "2022",
+      texto: "Sistema escolar da disciplina de orientação a objetos: cadastro, busca, ordenação e atualização de alunos e professores, com padrão MVC e persistência em arquivo.",
+      stack: ["Java", "Swing", "MVC"] },
   ],
 
   certificacoes: [
@@ -91,4 +120,5 @@ export const perfil = {
 
 } as const;
 
+export const githubUser = "Anthonypc23";
 export const badgeId = (url: string) => url.split("/").pop() as string;

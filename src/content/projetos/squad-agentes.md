@@ -1,6 +1,6 @@
 ---
 {
-  "ordem": 8,
+  "ordem": 9,
   "titulo": "Squad de agentes de IA: decisão de arquitetura",
   "sub": "LangGraph × Claude Agent SDK",
   "cliente": "Inspirali",

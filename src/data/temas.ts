@@ -4,7 +4,7 @@ export type TemaId = "8bit" | "material" | "geist" | "carbon";
 
 const labelsBase = {
   sobre: "Sobre mim", hobbies: "Fora do trabalho", experiencia: "Experiência", projetos: "Projetos",
-  competencias: "Competências", numeros: "Números-chave", certificacoes: "Certificações", contato: "Contato",
+  academicos: "Projetos acadêmicos", competencias: "Competências", numeros: "Números-chave", certificacoes: "Certificações", contato: "Contato",
   cta: "Ver projetos", contatoCta: "Vamos conversar", voltar: "Voltar para o início", verProjeto: "Ver projeto",
 };
 
@@ -21,7 +21,7 @@ const t = (o: Omit<Tema, "labels" | "layout"> & { labels?: Partial<typeof labels
 export const temas: Tema[] = [
   t({ id: "8bit", letra: "A", nome: "8-bit", nomeLongo: "8-bit / retrô", cor: "#1d2b53",
     ref: "https://nostalgic-css.github.io/NES.css/", refNome: "NES.css + 8bitcn/ui", dark: false,
-    labels: { sobre: "Ficha do personagem", hobbies: "Side quests", experiencia: "Mapa do mundo", projetos: "Fases",
+    labels: { sobre: "Ficha do personagem", hobbies: "Side quests", experiencia: "Mapa do mundo", projetos: "Fases", academicos: "Fases de treino",
       competencias: "Inventário", numeros: "Status", certificacoes: "Conquistas", contato: "Continue?",
       cta: "Press start", contatoCta: "Sim! Continuar", voltar: "◄ Voltar ao mapa", verProjeto: "Jogar fase ►" },
     layout: { hero: "title", projetos: "missions", competencias: "inventory", numeros: "hp", experiencia: "map", filtro: "buttons" } }),
@@ -29,7 +29,7 @@ export const temas: Tema[] = [
     ref: "https://m3.material.io/", refNome: "m3.material.io", dark: true }),
   t({ id: "geist", letra: "C", nome: "Geist", nomeLongo: "Geist (Vercel)", cor: "#0a0a0a",
     ref: "https://vercel.com/geist/introduction", refNome: "vercel.com/geist", dark: true,
-    labels: { projetos: "Deployments", competencias: "Stack", numeros: "Métricas", hobbies: "Atividades", cta: "Ver deployments" },
+    labels: { projetos: "Deployments", academicos: "Repositórios acadêmicos", competencias: "Stack", numeros: "Métricas", hobbies: "Atividades", cta: "Ver deployments" },
     layout: { hero: "console", projetos: "deployments", competencias: "mono", numeros: "metrics", filtro: "segmented" } }),
   t({ id: "carbon", letra: "D", nome: "IBM Carbon", nomeLongo: "IBM Carbon Design System", cor: "#161616",
     ref: "https://carbondesignsystem.com/", refNome: "carbondesignsystem.com", dark: true,

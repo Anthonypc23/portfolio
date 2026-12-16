@@ -1,6 +1,6 @@
 ---
 {
-  "ordem": 5,
+  "ordem": 6,
   "titulo": "Transferência Externa de Medicina",
   "sub": "Arquitetura de produção + equivalência curricular com IA",
   "cliente": "Inspirali",

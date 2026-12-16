@@ -1,6 +1,6 @@
 ---
 {
-  "ordem": 7,
+  "ordem": 8,
   "titulo": "Agente de Meta Ads",
   "sub": "Campanhas em linguagem natural",
   "cliente": "Inspirali",

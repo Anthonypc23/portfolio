@@ -12,7 +12,8 @@ const projetos = defineCollection({
     sub: z.string(),
     cliente: z.string(),
     periodo: z.string(),
-    cats: z.array(z.enum(["cloud", "devops", "ia", "voz"])).min(1),
+    tipo: z.enum(["cliente", "produto"]).default("cliente"),
+    cats: z.array(z.enum(["cloud", "devops", "ia", "voz", "produto"])).min(1),
     status: z.string(),
     dificuldade: z.number().int().min(1).max(5),
     papelResumo: z.string().default(""),
@@ -25,6 +26,7 @@ const projetos = defineCollection({
     resultados: z.array(z.object({ valor: z.string(), rotulo: z.string(), estimativa: z.boolean().default(false) })).min(1),
     resultado: z.string(),
     stack: z.array(z.string()).min(1),
+    links: z.array(z.object({ rotulo: z.string(), url: z.url() })).default([]),
   }),
 });
 

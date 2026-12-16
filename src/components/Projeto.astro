@@ -21,6 +21,11 @@ const catNome = (id: string) => perfil.categorias.find((c) => c.id === id)?.nome
     <h1 class="hero__nome">{d.titulo}</h1>
     <p class="hero__titulo">{d.sub}</p>
     {d.papelResumo && <p class="hero__frase">{d.papelResumo}</p>}
+    {d.links.length > 0 && (
+      <div class="hero__acoes">
+        {d.links.map((l, i) => <a class:list={["btn", { "btn--primary": i === 0 }]} href={l.url} target="_blank" rel="noopener">{l.rotulo}<span class="sr-only"> (abre em nova aba)</span></a>)}
+      </div>
+    )}
     <ul class="tags" aria-label="Áreas">{d.cats.map((k) => <li class="tag tag--cat">{catNome(k)}</li>)}</ul>
   </header>
 

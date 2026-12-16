@@ -1,6 +1,6 @@
 ---
 {
-  "ordem": 2,
+  "ordem": 3,
   "titulo": "Agente SRE: incidentes com IA",
   "sub": "HolmesGPT + LiteLLM em AWS EKS",
   "cliente": "Inspirali",

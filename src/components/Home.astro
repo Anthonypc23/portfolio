@@ -1,7 +1,7 @@
 ---
 // Página inicial. A marcação é a mesma em todos os temas; muda o rótulo e a variante de layout.
 import type { CollectionEntry } from "astro:content";
-import { perfil, badgeId } from "../data/perfil";
+import { perfil, badgeId, githubUser } from "../data/perfil";
 import type { Tema } from "../data/temas";
 import Nav from "./Nav.astro";
 import Foto from "./Foto.astro";
@@ -10,7 +10,7 @@ import Tags from "./Tags.astro";
 
 interface Props { tema: Tema; projetos: CollectionEntry<"projetos">[] }
 const { tema, projetos } = Astro.props;
-const { pessoa: p, hobbies, experiencia, categorias, competencias, numeros, certificacoes, contato } = perfil;
+const { pessoa: p, hobbies, experiencia, categorias, competencias, numeros, certificacoes, contato, academicos } = perfil;
 const L = tema.labels, V = tema.layout;
 const linkProjeto = (slug: string) => `/${tema.id}/projetos/${slug}/`;
 const ok = (s: string) => /produção|Concluído|Validado|Decidido/.test(s);
@@ -126,6 +126,20 @@ aws-solutions-architect-associate  Ready</code></pre>
           </li>
         );
       })}
+    </ul>
+  </Secao>
+
+  <Secao id="academicos" titulo={L.academicos}>
+    <p>Trabalhos da faculdade e estudos, todos com código aberto no GitHub.</p>
+    <ul class="grid grid--3 academicos">
+      {academicos.map((a) => (
+        <li class="card card--academico">
+          <p class="card__meta">{a.ano}</p>
+          <h3><a href={`https://github.com/${githubUser}/${a.repo}`} target="_blank" rel="noopener">{a.nome}<span class="sr-only"> (abre o repositório no GitHub em nova aba)</span></a></h3>
+          <p>{a.texto}</p>
+          <Tags itens={a.stack} />
+        </li>
+      ))}
     </ul>
   </Secao>
 
