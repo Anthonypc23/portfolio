@@ -40,8 +40,6 @@ export const perfil = {
         { cliente: "GOL Linhas Aéreas", periodo: "set/2026 – atual", frente: "Modernização do Portal de Despacho Operacional" },
         { cliente: "GOL Linhas Aéreas", periodo: "nov/2026", frente: "Migração do agente de voz do Zoom para a ElevenLabs" },
       ] },
-    { org: "Tech Blues Automações", cargo: "Técnico de Automação", periodo: "abr/2024 – abr/2025",
-      texto: "Automação com JavaScript e Node.js, testes com Selenium e esteiras de CI/CD." },
     { org: "Carrefour", cargo: "Atendimento E-commerce", periodo: "2021 – 2024",
       texto: "Suporte ao cliente interno em plataformas digitais." },
   ],
